@@ -1,0 +1,24 @@
+Bootstrap: docker
+From: nvcr.io/nvidia/pytorch:24.01-py3
+
+%post
+    # This modern image natively runs Python 3.11 and PyTorch 2.2!
+    apt-get update && apt-get install -y --no-install-recommends \
+        git \
+        && rm -rf /var/lib/apt/lists/*
+
+    # Upgrade pip cleanly inside the core image boundary
+    pip install --no-cache-dir --upgrade pip
+
+    # Install the exact testing frameworks needed for the replication code
+    pip install --no-cache-dir frozendict pytest==8.0.0 pytest-timeout
+
+    # Install the main, stable, up-to-date branch of the rau repository natively
+    pip install --no-cache-dir git+https://github.com/bdusell/rau.git
+
+%environment
+    export PYTHONPATH=/user_code/src
+    export LC_ALL=C
+
+%runscript
+    exec pytest "$@"

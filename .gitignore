@@ -1,0 +1,15 @@
+/ignore/
+/*.sif
+/data
+
+.venv/
+__pycache__/
+*.swp
+
+.history/
+.vscode/
+
+.apptainer_cache/
+mamba_env/
+job-outputs/
+fixed_k_tables.zip
